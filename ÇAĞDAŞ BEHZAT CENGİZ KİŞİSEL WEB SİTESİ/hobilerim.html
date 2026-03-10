@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hobilerim — CBS/GIS, fotoğrafçılık, kitap, çevre bilinci, yazılım geliştirme ve bisiklet. Ayrıca Aksaray harita görünümü." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Hobilerim — Çağdaş Behzat CENGİZ" />
+  <meta property="og:description" content="CBS/GIS, fotoğrafçılık, kitap, çevre bilinci, yazılım ve bisiklet." />
+  <meta property="og:url" content="./hobilerim.html" />
+  <meta name="twitter:card" content="summary" />
+  <title>Hobilerim — Çağdaş Behzat CENGİZ</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar-logo">Ç.B.C.</a>
+    <button class="hamburger" id="hamburger" aria-label="Menüyü aç" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="navbar-links" id="navLinks">
+      <li><a href="index.html">Hakkımda</a></li>
+      <li><a href="hobilerim.html" class="active">Hobilerim</a></li>
+      <li><a href="iletisim.html">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <!-- Sayfa başlığı -->
+      <div class="section-header fade-in-up delay-1">
+        <span class="section-tag">Boş Zamanlarım</span>
+        <h2 class="section-title">Benim <span>Hobilerim</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- HOBİ KARTLARI -->
+      <div class="hobbies-grid">
+
+        <div class="card hobby-card fade-in-up delay-1">
+          <span class="hobby-icon">🗺️</span>
+          <h3>Coğrafi Bilgi Sistemleri</h3>
+          <p>Harita teknolojileri ve CBS yazılımlarıyla çalışmak hem mesleğim
+          hem de tutkum. Mekansal veri analizleri yapmaktan büyük keyif alıyorum.</p>
+        </div>
+
+        <div class="card hobby-card fade-in-up delay-2">
+          <span class="hobby-icon">📸</span>
+          <h3>Fotoğrafçılık</h3>
+          <p>Aksaray'ın tarihi dokusunu ve doğal güzelliklerini fotoğraflamak,
+          anların ölümsüzleştirilmesinde benim için bir terapi gibi.</p>
+        </div>
+
+        <div class="card hobby-card fade-in-up delay-3">
+          <span class="hobby-icon">📚</span>
+          <h3>Kitap Okumak</h3>
+          <p>Yazılım mühendisliği, çevre bilimleri ve teknoloji üzerine
+          kitaplar okumak hem mesleki hem de kişisel gelişimime katkı sağlıyor.</p>
+        </div>
+
+        <div class="card hobby-card fade-in-up delay-2">
+          <span class="hobby-icon">🌱</span>
+          <h3>Çevre Bilinci</h3>
+          <p>İklim değişikliği ve sürdürülebilir çevre konularını yakından
+          takip ediyorum. Mesleğim ile bu ilgiyi birleştirmek büyük motivasyon.</p>
+        </div>
+
+        <div class="card hobby-card fade-in-up delay-3">
+          <span class="hobby-icon">💻</span>
+          <h3>Yazılım Geliştirme</h3>
+          <p>Mesai saatleri dışında da kişisel projeler geliştiriyor, açık
+          kaynak projelere katkı sağlamaya çalışıyorum.</p>
+        </div>
+
+        <div class="card hobby-card fade-in-up delay-4">
+          <span class="hobby-icon">🚴</span>
+          <h3>Bisiklet</h3>
+          <p>Aksaray'ın düz coğrafyası bisiklet için ideal. Hafta sonları
+          uzun turlar atmak hem spor hem de şehri keşfetme fırsatı sunuyor.</p>
+        </div>
+
+      </div>
+
+      <!-- HARİTA BÖLÜMÜ -->
+      <section class="map-section">
+        <div class="section-header fade-in-up delay-1">
+          <span class="section-tag">Konum</span>
+          <h2 class="section-title">Aksaray <span>Tarihi & Turistik Noktalar</span></h2>
+          <div class="section-line"></div>
+          <p style="color:var(--text-secondary);margin-top:12px;font-size:.95rem;">
+            Haritadaki işaretçilere tıklayarak kısa açıklamaları görebilirsiniz.
+          </p>
+        </div>
+        <div class="map-wrapper fade-in-up delay-2">
+          <div id="map"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 <span>Çağdaş Behzat CENGİZ</span> — Bilgisayar Mühendisi</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

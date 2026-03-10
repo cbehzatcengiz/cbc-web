@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="İletişim — Çağdaş Behzat Cengiz. Mesaj bırakın, konum haritasını görüntüleyin (OpenLayers)." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="İletişim — Çağdaş Behzat CENGİZ" />
+  <meta property="og:description" content="Mesaj gönderin ve konumu haritada görüntüleyin." />
+  <meta property="og:url" content="./iletisim.html" />
+  <meta name="twitter:card" content="summary" />
+  <title>İletişim — Çağdaş Behzat CENGİZ</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" />
+
+  <!-- OpenLayers CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@9.2.4/ol.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar-logo">Ç.B.C.</a>
+    <button class="hamburger" id="hamburger" aria-label="Menüyü aç" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="navbar-links" id="navLinks">
+      <li><a href="index.html">Hakkımda</a></li>
+      <li><a href="hobilerim.html">Hobilerim</a></li>
+      <li><a href="iletisim.html" class="active">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <!-- Sayfa başlığı -->
+      <div class="section-header fade-in-up delay-1">
+        <span class="section-tag">Bana Ulaşın</span>
+        <h2 class="section-title"><span>İletişim</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- İLETİŞİM: Bilgiler + Form -->
+      <div class="contact-layout">
+
+        <!-- Sol: İletişim bilgileri -->
+        <div class="contact-info fade-in-left delay-2">
+          <h3>Merhaba! 👋</h3>
+          <p>
+            Bir proje hakkında görüşmek, iş birliği teklif etmek ya da
+            sadece merhaba demek için mesaj bırakabilirsiniz. En kısa
+            sürede dönüş yapacağım.
+          </p>
+
+          <div class="contact-items">
+
+            <div class="contact-item">
+              <div class="contact-item-icon">🏛️</div>
+              <div class="contact-item-text">
+                <div class="label">Kurum</div>
+                <div class="value">Aksaray Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">💼</div>
+              <div class="contact-item-text">
+                <div class="label">Unvan</div>
+                <div class="value">Bilgisayar Mühendisi</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <div class="label">Konum</div>
+                <div class="value">Aksaray, Türkiye</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <div class="label">E-posta</div>
+                <div class="value">cagdas.cengiz@aksaray.gov.tr</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Sağ: İletişim formu -->
+        <div class="card contact-form-card fade-in-right delay-3">
+          <form id="contactForm" novalidate>
+
+            <div class="form-error" id="formError" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+            <div class="form-group">
+              <label for="name">İsim Soyisim</label>
+              <input type="text" id="name" name="name"
+                placeholder="Adınızı ve soyadınızı girin" autocomplete="name" minlength="2" maxlength="80" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-posta Adresi</label>
+              <input type="email" id="email" name="email"
+                placeholder="ornek@email.com" autocomplete="email" maxlength="120" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mesajınız</label>
+              <textarea id="message" name="message"
+                placeholder="Mesajınızı buraya yazın..." minlength="10" maxlength="2000" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">✉️ &nbsp; Gönder</button>
+
+          </form>
+
+          <!-- Başarı mesajı (JS ile gösterilir) -->
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite" aria-atomic="true">
+            ✅ Mesajınız başarıyla gönderildi! En kısa sürede geri döneceğim.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============ OPENLAYERS HARİTA BÖLÜMÜ ============ -->
+      <section class="map-section" style="margin-top: 70px;">
+        <div class="section-header fade-in-up delay-1">
+          <span class="section-tag">Konum</span>
+          <h2 class="section-title">Beni <span>Nerede Bulabilirsiniz?</span></h2>
+          <div class="section-line"></div>
+          <p style="color:var(--text-secondary);margin-top:12px;font-size:.95rem;">
+            Aksaray Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü 📍
+          </p>
+        </div>
+
+        <!-- OpenLayers harita alanı -->
+        <div class="map-wrapper fade-in-up delay-2">
+          <div id="ol-map"></div>
+
+          <!-- Harita üstü popup kutusu -->
+          <div id="ol-popup" class="ol-popup">
+            <div id="ol-popup-content"></div>
+          </div>
+        </div>
+
+        <!-- Harita altı bilgi kartları -->
+        <div class="map-info-row">
+          <div class="map-info-card fade-in-up delay-2">
+            <span class="map-info-icon">📍</span>
+            <div>
+              <strong>Adres</strong>
+              <p>Aksaray Valiliği Çevre, Şehircilik ve<br/>İklim Değişikliği İl Müdürlüğü, Aksaray</p>
+            </div>
+          </div>
+          <div class="map-info-card fade-in-up delay-3">
+            <span class="map-info-icon">🕘</span>
+            <div>
+              <strong>Çalışma Saatleri</strong>
+              <p>Pazartesi – Cuma<br/>08:00 – 17:00</p>
+            </div>
+          </div>
+          <div class="map-info-card fade-in-up delay-4">
+            <span class="map-info-icon">🌐</span>
+            <div>
+              <strong>Web Sitesi</strong>
+              <p><a href="https://aksaray.csb.gov.tr" target="_blank" rel="noopener noreferrer">aksaray.csb.gov.tr</a></p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 <span>Çağdaş Behzat CENGİZ</span> — Bilgisayar Mühendisi</p>
+  </footer>
+
+  <!-- OpenLayers JS -->
+  <script src="https://cdn.jsdelivr.net/npm/ol@9.2.4/dist/ol.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
